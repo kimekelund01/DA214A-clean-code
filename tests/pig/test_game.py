@@ -15,12 +15,12 @@
 
 # Holding
 # [x] Holding adds the turn total to the score.
-# [ ] Holding resets the turn total.
+# [x] Holding resets the turn total.
 # [x] Holding without rolling passes the turn.
 # [x] Turns cycle back to the first player.
 
 # Winning
-# [ ] Reaching the goal wins the game.
+# [x] Reaching the goal wins the game.
 # [x] Rolling after the game is over raises an error.
 # [x] Holding after the game is over raises an error.
 
@@ -34,16 +34,6 @@
 import pytest
 
 from pig.game import PigGame
-
-
-class FakeDie:
-    """A stand-in for dice.Die whose rolls are given in advance."""
-
-    def __init__(self, *values: int) -> None:
-        self.values = list(values)
-
-    def roll(self) -> int:
-        return self.values.pop(0)
 
 
 @pytest.fixture
@@ -76,9 +66,9 @@ def test_the_goal_is_100_when_none_is_given():
 
 
 @pytest.mark.parametrize("value", [2, 3, 4, 5, 6])
-def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value, fake_die):
     # Arrange
-    game.die = FakeDie(value)
+    game.die = fake_die(value)
 
     # Act
     game.roll()
@@ -96,9 +86,9 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
         ([2, 2, 2, 2, 2, 2], 12),
     ],
 )
-def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total):
+def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total, fake_die):
     # Arrange
-    game.die = FakeDie(*rolls)
+    game.die = fake_die(*rolls)
 
     # Act
     for _ in rolls:
@@ -108,9 +98,9 @@ def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total):
     assert game.turn_total == turn_total
 
 
-def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
+def test_a_1_loses_the_turn_total_and_passes_the_turn(game, fake_die):
     # Arrange
-    game.die = FakeDie(5, 1)
+    game.die = fake_die(5, 1)
     game.roll()
 
     # Act
@@ -121,9 +111,9 @@ def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
     assert game.player == "Bo"
 
 
-def test_a_hold_adds_the_turn_total_to_the_score(game):
+def test_a_hold_adds_the_turn_total_to_the_score(game, fake_die):
     # Arrange
-    game.die = FakeDie(5)
+    game.die = fake_die(5)
     game.roll()
 
     # Act
@@ -179,9 +169,9 @@ def test_a_new_game_that_cannot_be_created(players, goal, message):
         PigGame(players, goal=goal)
 
 
-def test_no_roll_after_the_game_is_over(game):
+def test_no_roll_after_the_game_is_over(game, fake_die):
     # Arrange
-    game.die = FakeDie(6, 6, 6, 6)
+    game.die = fake_die(6, 6, 6, 6)
     for _ in range(4):
         game.roll()
     game.hold()
@@ -191,9 +181,9 @@ def test_no_roll_after_the_game_is_over(game):
         game.roll()
 
 
-def test_no_hold_after_the_game_is_over(game):
+def test_no_hold_after_the_game_is_over(game, fake_die):
     # Arrange
-    game.die = FakeDie(6, 6, 6, 6)
+    game.die = fake_die(6, 6, 6, 6)
     for _ in range(4):
         game.roll()
     game.hold()
@@ -203,9 +193,9 @@ def test_no_hold_after_the_game_is_over(game):
         game.hold()
 
 
-def test_a_score_exactly_at_the_goal_wins(game):
+def test_a_score_exactly_at_the_goal_wins(game, fake_die):
     # Arrange
-    game.die = FakeDie(6, 6, 4, 4)
+    game.die = fake_die(6, 6, 4, 4)
     for _ in range(4):
         game.roll()
 
