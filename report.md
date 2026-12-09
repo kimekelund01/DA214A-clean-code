@@ -77,11 +77,20 @@ Although I got 100% coverage in `dice.py`, it doesn't guarantee that the code is
 <!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
 ### What I did
-
+- Used pytest to test the rules of Pig.
+- Used fixtures to create a fresh game for each test. 
+- Used `FakeDie` to control randomness.
+- Used parametrization to test multiple scenarios without duplicating code. 
+- Used `pytest.raises` to test exceptions.
+- Got 100% coverage iwth all 41 statements executed.
+- Found a bug where reaching exactly 20 points did not win the game
+- Fixed bug by changing an `>` to a `>=`, resulting in 27 passing Pig tests. 
 ### An open question
-
+What does 100 % coverage tell you, and what does it not? Is a low coverage more or less informative than a high?
 ### What I think now
+I think test coverage is useful for identifying which parts of the code have not been tested. However, even though I achieved 100% coverage in `game.py,` there was still a bug when a player reached exactly 20 points. This made me realise the importance of testing boundary values rather than just aiming for high coverage.
 
+I also think writing a test before fixing a bug is a useful approach, since seeing the test fail first confirms that it actually detects the problem.
 ## 4 TDD
 
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
