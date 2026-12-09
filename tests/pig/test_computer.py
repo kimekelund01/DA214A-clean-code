@@ -1,7 +1,7 @@
 """Tests for pig.computer: a computer player for Pig, built test first."""
 
 # HoldAt
-# [ ] 1. HoldAt(20) rolls when the turn total is 0
+# [x] 1. HoldAt(20) rolls when the turn total is 0
 # [ ] 2. HoldAt(20) holds when the turn total is 20
 # [ ] 3. HoldAt(20) rolls at 19 and holds at 25
 # [ ] 4. The limit is 20 by default
@@ -28,7 +28,6 @@ def game():
     return PigGame(["Ada", "Bo"])
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt does not decide yet")
 def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
     # Arrange
     strategy = HoldAt(20)
